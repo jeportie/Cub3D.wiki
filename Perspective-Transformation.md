@@ -5,9 +5,7 @@ Perspective transformation is a mathematical process used to simulate the way ob
 
 The key concept is to divide the coordinates by their depth to account for perspective foreshortening. This is commonly represented mathematically as:
 
-\[
-x' = \frac{x}{z} \cdot d, \quad y' = \frac{y}{z} \cdot d
-\]
+![Screenshot from 2024-11-28 10-36-52](https://github.com/user-attachments/assets/89802b11-1710-4dc2-8f24-1fdb27b095e1)
 
 where:
 - \( x, y, z \): 3D coordinates of the point.
@@ -20,27 +18,7 @@ where:
 
 In homogeneous coordinates (used in computer graphics for efficiency), the transformation is typically expressed as a **matrix multiplication**:
 
-\[
-\begin{bmatrix}
-x' \\
-y' \\
-z' \\
-w
-\end{bmatrix}
-=
-\begin{bmatrix}
-1 & 0 & 0 & 0 \\
-0 & 1 & 0 & 0 \\
-0 & 0 & 1 & \frac{-1}{d} \\
-0 & 0 & 1 & 0
-\end{bmatrix}
-\begin{bmatrix}
-x \\
-y \\
-z \\
-1
-\end{bmatrix}
-\]
+![Screenshot from 2024-11-28 10-38-04](https://github.com/user-attachments/assets/888d81a1-f52c-428b-875b-52d49805e89a)
 
 After applying this matrix, we perform a **perspective divide** by \( w \) to get the 2D coordinates.
 
@@ -104,9 +82,7 @@ int main() {
 
 For a 3D point \((3, 4, 5)\) with \(d = 1\):
 
-\[
-x' = \frac{3}{5} \cdot 1 = 0.6, \quad y' = \frac{4}{5} \cdot 1 = 0.8
-\]
+![Screenshot from 2024-11-28 10-39-49](https://github.com/user-attachments/assets/099c5a57-c324-4bb0-9856-3c4a7a7453fe)
 
 Output:
 ```
